@@ -1,9 +1,19 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "../Pages/Welcome.css";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 
 const Welcome = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    const hasSupplier = localStorage.getItem("supplier");
+    if (isLoggedIn && hasSupplier) {
+      navigate("/home", { replace: true });
+    }
+  }, [navigate]);
+
   return (
     <div className="welcome-page">
 
@@ -37,7 +47,7 @@ const Welcome = () => {
         </p>
 
         <NavLink
-          to="/Register"
+          to="/register"
           className="get-started-btn"
         >
           Get Started

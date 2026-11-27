@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #0A8FDA;
+  --primary-gradient: linear-gradient(135deg, #0A8FDA 0%, #076DA8 100%);
+  --primary-light: #E9F8FF;
+  --accent: #00B4D8;
+  --dark: #12314D;
+  --text-primary: #12314D;
+  --text-secondary: #58738D;
+  --text-muted: #8FA2B5;
+  --bg-page: #F5F9FD;
+  --card-bg: #FFFFFF;
+  --border-color: #E2EEF7;
+  --shadow-sm: 0 2px 8px rgba(10, 143, 218, 0.06);
+  --shadow-md: 0 6px 20px rgba(10, 143, 218, 0.10);
+  --shadow-lg: 0 12px 32px rgba(10, 143, 218, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #EDF4F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #B9D5E8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+

@@ -17,27 +17,31 @@ import EditProduct from "./Pages/EditProduct";
 import Notification from "./Components/Notification";
 import EditProfile from "./Pages/EditProfile";
 import CustomerReviews from "./Pages/CustomerReviews";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const App = () => {
   return (
     <Router>
       <Routes>
+        {/* Public routes */}
         <Route path="/" element={<Splash />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/welcome" element={<Welcome />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/orders" element={<Orders />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/add-product" element={<AddProduct />} />
-        <Route path="/order-detail" element={<OrderDetail />} />
-        <Route path="/profile" element={<MyProfile />} />
-        <Route path="/customer-review" element={<CustomerReviews />} />
-        <Route path="/users" element={<Users />} />
-        <Route path="/bottom" element={<BottomBar />} />
-        <Route path="/edit-product/:id" element={<EditProduct />} />
-        <Route path="/notifications" element={<Notification />} />
-        <Route path="/edit-profile" element={<EditProfile />} />
+
+        {/* Protected routes — supplier login required */}
+        <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+        <Route path="/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
+        <Route path="/products" element={<ProtectedRoute><Products /></ProtectedRoute>} />
+        <Route path="/add-product" element={<ProtectedRoute><AddProduct /></ProtectedRoute>} />
+        <Route path="/order-detail" element={<ProtectedRoute><OrderDetail /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><MyProfile /></ProtectedRoute>} />
+        <Route path="/customer-review" element={<ProtectedRoute><CustomerReviews /></ProtectedRoute>} />
+        <Route path="/users" element={<ProtectedRoute><Users /></ProtectedRoute>} />
+        <Route path="/bottom" element={<ProtectedRoute><BottomBar /></ProtectedRoute>} />
+        <Route path="/edit-product/:id" element={<ProtectedRoute><EditProduct /></ProtectedRoute>} />
+        <Route path="/notifications" element={<ProtectedRoute><Notification /></ProtectedRoute>} />
+        <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>} />
       </Routes>
     </Router>
   );

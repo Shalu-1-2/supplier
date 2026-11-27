@@ -3,6 +3,8 @@ import "./CSS/AddProduct.css";
 import { FaArrowLeft } from "react-icons/fa";
 import { NavLink, useNavigate } from "react-router-dom";
 import BottomBar from "../Components/BottomBar";
+import supplierApi from "../services/api";
+import { showSuccess, showError, showWarning } from "../utils/notify";
 
 const AddProduct = () => {
 
@@ -54,7 +56,7 @@ const AddProduct = () => {
 
 
     // Add Product
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
 
         e.preventDefault();
 
@@ -66,7 +68,7 @@ const AddProduct = () => {
             !capacity ||
             !stock
         ) {
-            alert("Please fill all product details");
+            showWarning("Please fill all product details");
             return;
         }
 
@@ -77,7 +79,7 @@ const AddProduct = () => {
 
             productName: productName,
 
-            price: price,
+            price: Number(price),
 
             waterType: waterType,
 
@@ -85,34 +87,16 @@ const AddProduct = () => {
 
             stock: stock,
 
-            image: image
+            image: image || "/normal-water.png"
         };
 
-
-        // Old products get from localStorage
-        const oldProducts =
-            JSON.parse(localStorage.getItem("jalmitraProducts")) || [];
-
-
-        // New product add
-        const updatedProducts = [
-            ...oldProducts,
-            newProduct
-        ];
-
-
-        // Save products
-        localStorage.setItem(
-            "jalmitraProducts",
-            JSON.stringify(updatedProducts)
-        );
-
-
-        alert("Product added successfully!");
-
-
-        // Products page par bhej do
-        navigate("/products");
+        try {
+            await supplierApi.addProduct(newProduct);
+            showSuccess("Product added successfully!");
+            navigate("/products");
+        } catch (err) {
+            showError("Failed to add product");
+        }
     };
 
 

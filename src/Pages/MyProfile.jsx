@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
     FiArrowLeft,
@@ -17,12 +17,21 @@ import { MdWaterDrop } from "react-icons/md";
 
 import "../Pages/CSS/MyProfile.css";
 import BottomBar from "../Components/BottomBar";
+import supplierApi from "../services/api";
+import { confirmAction, showSuccess } from "../utils/notify";
 
 const MyProfile = () => {
     const navigate = useNavigate();
 
     const savedSupplier = localStorage.getItem("supplier");
-    const supplier = savedSupplier ? JSON.parse(savedSupplier) : null;
+    const [supplier, setSupplier] = useState(savedSupplier ? JSON.parse(savedSupplier) : null);
+
+    useEffect(() => {
+        const id = supplier?.id || 1;
+        supplierApi.getProfile(id).then(data => {
+            if (data) setSupplier(data);
+        });
+    }, []);
 
     const radius = supplier?.supplyRange
         ? /[a-zA-Z]/.test(supplier.supplyRange)
@@ -36,7 +45,12 @@ const MyProfile = () => {
             .join(", ")
         : "Not available";
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
+        const res = await confirmAction("Log out?", "Are you sure you want to log out?", "Log Out");
+        if (!res.isConfirmed) return;
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("supplier");
+        showSuccess("Logged out successfully");
         navigate("/login", { replace: true });
     };
 

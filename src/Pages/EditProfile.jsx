@@ -3,6 +3,8 @@ import React, { useState, useRef } from "react";
 import { FiArrowLeft, FiCamera } from "react-icons/fi";
 import "./EditProfile.css";
 import BottomBar from "../Components/BottomBar";
+import supplierApi from "../services/api";
+import { showSuccess, showError, showWarning } from "../utils/notify";
 
 const EditProfile = () => {
     const navigate = useNavigate();
@@ -28,12 +30,12 @@ const EditProfile = () => {
 
         if (file) {
             if (!file.type.startsWith("image/")) {
-                alert("Please select a valid image");
+                showWarning("Please select a valid image");
                 return;
             }
 
             if (file.size > 2 * 1024 * 1024) {
-                alert("Image size should be less than 2 MB");
+                showWarning("Image size should be less than 2 MB");
                 return;
             }
 
@@ -55,16 +57,16 @@ const EditProfile = () => {
         }
     };
 
-    const handleSave = (e) => {
+    const handleSave = async (e) => {
         e.preventDefault();
 
         if (!/^\d{10}$/.test(phone)) {
-            alert("Please enter a valid 10 digit mobile number");
+            showWarning("Please enter a valid 10 digit mobile number");
             return;
         }
 
         if (waterType.length === 0) {
-            alert("Please select at least one water type");
+            showWarning("Please select at least one water type");
             return;
         }
 
@@ -82,10 +84,13 @@ const EditProfile = () => {
             image
         };
 
-        localStorage.setItem("supplier", JSON.stringify(updatedSupplier));
-
-        alert("Profile updated successfully");
-        navigate("/profile"); // apna profile route yahan daalo
+        try {
+            await supplierApi.updateProfile(savedSupplier.id || 1, updatedSupplier);
+            showSuccess("Profile updated successfully!");
+            navigate("/profile");
+        } catch (err) {
+            showError("Failed to update profile");
+        }
     };
 
     return (

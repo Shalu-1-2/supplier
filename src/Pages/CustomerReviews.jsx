@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaStar } from "react-icons/fa";
 import {
@@ -12,6 +12,7 @@ import { MdWaterDrop } from "react-icons/md";
 
 import "../Pages/CSS/CustomerReviews.css";
 import BottomBar from "../Components/BottomBar";
+import supplierApi from "../services/api";
 
 const CustomerReviews = () => {
     const navigate = useNavigate();
@@ -21,7 +22,7 @@ const CustomerReviews = () => {
         ? JSON.parse(savedSupplier)
         : {};
 
-    const reviews = [
+    const [reviews, setReviews] = useState([
         {
             id: 1,
             name: "Amit Singh",
@@ -49,7 +50,23 @@ const CustomerReviews = () => {
             date: "1 week ago",
             color: "green"
         }
-    ];
+    ]);
+
+    useEffect(() => {
+        supplierApi.getReviews().then(data => {
+            if (Array.isArray(data) && data.length > 0) {
+                const mapped = data.map((r, i) => ({
+                    id: r.id || i + 1,
+                    name: r.name || "Customer",
+                    rating: r.rating || 5,
+                    comment: r.text || r.comment || "Great water delivery service!",
+                    date: r.date || "Recently",
+                    color: i % 3 === 0 ? "blue" : i % 3 === 1 ? "pink" : "green"
+                }));
+                setReviews(mapped);
+            }
+        });
+    }, []);
 
     const rating = Number(supplier.rating) || 4.5;
     const totalReviews = Number(supplier.reviews) || 120;

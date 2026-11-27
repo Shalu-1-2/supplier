@@ -4,45 +4,92 @@
   left: 0;
   width: 100%;
   height: 70px;
- box-shadow: 2px 0px 10px white;
- background-color: white;
-  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 -6px 24px rgba(16, 59, 96, 0.08);
+  border-top: 1px solid #e3eef6;
   z-index: 9999;
-
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .bottom-bar-menu {
+  width: 100%;
+  max-width: 720px;
+  height: 100%;
+  padding: 0 12px;
   display: flex;
-  justify-content: space-around;
-  
   align-items: center;
 }
 
 .bottom-bar-menu ul {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
   list-style: none;
-  justify-content: center;
-  gap: 45px;
-  margin: 0 auto;
   width: 100%;
-  margin-top: 15px;
-  padding: 0 10px;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
 }
 
 .bottom-bar-menu ul .navLink {
-  font-size: 18px;
-  text-align: center;
-  text-decoration: none;
-  /* color: rgb(88, 136, 182); */
-  color: darkslategray;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  text-decoration: none;
+  color: #6b8499;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 4px;
+  border-radius: 14px;
+  transition: all 0.2s ease;
 }
 
-.bottom-bar-menu ul .navLink:hover{
-    color: rgb(0, 170, 255);
+.bottom-bar-menu ul .navLink .nav-icon {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin-bottom: 3px;
+  transition: transform 0.2s ease;
 }
-.bottom-bar-menu ul .navLink span{
 
+.bottom-bar-menu ul .navLink .nav-text {
+  letter-spacing: -0.1px;
+  white-space: nowrap;
+}
+
+.bottom-bar-menu ul .navLink:hover {
+  color: #0a8fda;
+  background: #f3faff;
+}
+
+.bottom-bar-menu ul .navLink.active {
+  color: #0a8fda;
+  background: #eaf7ff;
+  font-weight: 700;
+}
+
+.bottom-bar-menu ul .navLink.active .nav-icon {
+  transform: translateY(-2px) scale(1.08);
+  color: #0a8fda;
+}
+
+@media (max-width: 380px) {
+  .bottom-bar-menu {
+    padding: 0 6px;
+  }
+  .bottom-bar-menu ul .navLink {
+    font-size: 10px;
+    padding: 6px 2px;
+  }
+  .bottom-bar-menu ul .navLink .nav-icon {
+    font-size: 18px;
+  }
 }

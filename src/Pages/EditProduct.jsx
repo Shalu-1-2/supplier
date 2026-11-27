@@ -4,6 +4,8 @@ import { FaArrowLeft } from "react-icons/fa";
 import { NavLink, useNavigate, useParams } from "react-router-dom";
 import "../Pages/CSS/EditProduct.css";
 import BottomBar from "../Components/BottomBar";
+import supplierApi from "../services/api";
+import { showSuccess, showError, showWarning } from "../utils/notify";
 
 const EditProduct = () => {
 
@@ -70,7 +72,7 @@ const EditProduct = () => {
     };
 
 
-    const handleUpdate = (e) => {
+    const handleUpdate = async (e) => {
 
         e.preventDefault();
 
@@ -83,40 +85,26 @@ const EditProduct = () => {
             stock === "" ||
             Number(stock) < 0
         ) {
-            alert("Please fill all product details correctly");
+            showWarning("Please fill all product details correctly");
             return;
         }
 
-        const products =
-            JSON.parse(localStorage.getItem("jalmitraProducts")) || [];
+        const updatedData = {
+            productName: productName,
+            price: Number(price),
+            waterType: waterType,
+            capacity: capacity,
+            stock: stock,
+            image: image
+        };
 
-        const updatedProducts = products.map((product) => {
-
-            if (product.id.toString() === id) {
-                return {
-                    ...product,
-                    productName: productName,
-                    price: price,
-                    waterType: waterType,
-                    capacity: capacity,
-                    stock: stock,
-                    image: image
-                };
-            }
-
-            return product;
-
-        });
-
-        localStorage.setItem(
-            "jalmitraProducts",
-            JSON.stringify(updatedProducts)
-        );
-
-        alert("Product updated successfully!");
-
-        navigate("/products");
-
+        try {
+            await supplierApi.updateProduct(id, updatedData);
+            showSuccess("Product updated successfully!");
+            navigate("/products");
+        } catch (err) {
+            showError("Failed to update product");
+        }
     };
 
 
