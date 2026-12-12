@@ -69,9 +69,8 @@ const Register = () => {
 
     try {
       await supplierApi.register(supplier);
-      localStorage.setItem('isLoggedIn', 'true');
-      showSuccess('Partner account created successfully!');
-      navigate('/home', { replace: true });
+      showSuccess('Partner account created! Please sign in.');
+      navigate('/login', { replace: true });
     } catch (err) {
       const msg = err.message || 'Registration failed';
       setError(msg);

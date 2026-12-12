@@ -17,7 +17,7 @@ import EditProduct from "./Pages/EditProduct";
 import Notification from "./Components/Notification";
 import EditProfile from "./Pages/EditProfile";
 import CustomerReviews from "./Pages/CustomerReviews";
-import ProtectedRoute from "./components/ProtectedRoute";
+import ProtectedRoute from "./Components/ProtectedRoute";
 
 const App = () => {
   return (

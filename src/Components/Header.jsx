@@ -1,5 +1,5 @@
-
 import React from "react";
+import { FaTint } from "react-icons/fa";
 import "../Components/CSS/Header.css";
 
 const Header = () => {
@@ -8,7 +8,7 @@ const Header = () => {
             <div className="jalmitra-header-content">
                 <div className="jalmitra-brand">
                     <div className="jalmitra-logo">
-                        💧
+                        <FaTint />
                     </div>
 
                     <div className="jalmitra-brand-name">

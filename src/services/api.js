@@ -1,5 +1,10 @@
 // Full Supplier Backend API Service
-const API_BASE = 'http://localhost:5000/api/supplier';
+const API_ROOT =
+  import.meta.env.VITE_API_URL ||
+  (typeof window !== 'undefined' && window.location.hostname === 'localhost'
+    ? 'http://localhost:5000/api'
+    : 'https://jalmitra-backend-h0ky.onrender.com/api');
+const API_BASE = `${API_ROOT}/supplier`;
 
 export const supplierApi = {
   // --- AUTH ---
@@ -38,12 +43,10 @@ export const supplierApi = {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Registration failed');
       localStorage.setItem('supplier', JSON.stringify(data.data || supplierData));
-      localStorage.setItem('isLoggedIn', 'true');
       return data;
     } catch (err) {
       console.warn('API register failed, storing locally:', err.message);
       localStorage.setItem('supplier', JSON.stringify(supplierData));
-      localStorage.setItem('isLoggedIn', 'true');
       return { success: true, data: supplierData };
     }
   },
