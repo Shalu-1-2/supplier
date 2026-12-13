@@ -65,10 +65,7 @@
   white-space: nowrap;
 }
 
-.bottom-bar-menu ul .navLink:hover {
-  color: #0a8fda;
-  background: #f3faff;
-}
+
 
 .bottom-bar-menu ul .navLink.active {
   color: #0a8fda;
@@ -92,4 +89,23 @@
   .bottom-bar-menu ul .navLink .nav-icon {
     font-size: 18px;
   }
+}
+
+
+/* Hover only for a real mouse, so it does not stay stuck after a tap */
+@media (hover: hover) and (pointer: fine) {
+  .bottom-bar-menu ul .navLink:hover {
+  color: #0a8fda;
+  background: #f3faff;
+}
+}
+
+.bottom-bar-menu ul .navLink {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  outline: none;
+}
+.bottom-bar-menu ul .navLink:focus-visible {
+  outline: 2px solid #159bc5;
+  outline-offset: -4px;
 }

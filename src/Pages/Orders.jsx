@@ -5,6 +5,7 @@ import { FaUser } from 'react-icons/fa';
 import { IoMdArrowRoundBack } from 'react-icons/io';
 import { NavLink } from 'react-router-dom';
 import supplierApi from '../services/api';
+import Skeleton from '../Components/Skeleton';
 
 const Orders = () => {
   const [activeFilter, setActiveFilter] = useState('Pending');
@@ -61,9 +62,7 @@ const Orders = () => {
 
         <div className="orders-outer-cards">
           {loading ? (
-            <div className="no-orders">
-              <p>Loading orders from database...</p>
-            </div>
+            <Skeleton count={4} />
           ) : filteredOrders.length > 0 ? (
             filteredOrders.map((order) => (
               <div className="orders-outer-card" key={order.id || order.orderId}>

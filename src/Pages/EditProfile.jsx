@@ -5,6 +5,7 @@ import "./EditProfile.css";
 import BottomBar from "../Components/BottomBar";
 import supplierApi from "../services/api";
 import { showSuccess, showError, showWarning } from "../utils/notify";
+import LocationButton from '../Components/LocationButton';
 
 const EditProfile = () => {
     const navigate = useNavigate();
@@ -20,6 +21,16 @@ const EditProfile = () => {
     const [supplyRange, setSupplyRange] = useState(savedSupplier.supplyRange || "");
     const [waterType, setWaterType] = useState(savedSupplier.waterType || []);
 
+
+    const [coords, setCoords] = useState(
+        savedSupplier.lat ? { lat: savedSupplier.lat, lng: savedSupplier.lng } : null
+    );
+
+    const handleLocation = (found) => {
+        setCoords({ lat: found.lat, lng: found.lng });
+        if (found.area) setLocation(found.area);
+        if (found.address) setAddress(found.address);
+    };
 
     const fileInputRef = useRef(null);
 
@@ -81,7 +92,8 @@ const EditProfile = () => {
             address,
             supplyRange,
             waterType,
-            image
+            image,
+            ...coords
         };
 
         try {
@@ -179,6 +191,8 @@ const EditProfile = () => {
                                 required
                             />
                         </div>
+
+                        <LocationButton onFound={handleLocation} />
 
                         <div className="ep-group">
                             <label htmlFor="location">Location</label>

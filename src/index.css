@@ -76,3 +76,22 @@ input:focus, textarea:focus, select:focus {
   background: var(--primary);
 }
 
+
+
+/* Toast confirm */
+.confirm-toast { width: 100%; font-family: "Poppins", sans-serif; }
+.confirm-toast p { margin: 4px 0 10px; font-size: 13px; }
+.confirm-toast-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.confirm-toast-actions button { border: none; border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; }
+.confirm-no { background: #eef2f5; color: #45606f; }
+.confirm-yes { background: #e65b63; color: #fff; }
+
+/* Skeleton loader */
+.sk-list { display: grid; gap: 12px; padding: 4px 0; width: 100%; }
+.sk-card { display: flex; gap: 12px; padding: 14px; background: #fff; border: 1px solid #e3edf2; border-radius: 14px; }
+.sk { border-radius: 8px; background: linear-gradient(90deg, #e8f1f6 25%, #f6fafc 50%, #e8f1f6 75%); background-size: 200% 100%; animation: sk-move 1.2s linear infinite; }
+.sk-img { width: 64px; height: 64px; flex-shrink: 0; }
+.sk-lines { flex: 1; display: grid; gap: 9px; align-content: center; }
+.sk-line { height: 11px; }
+@keyframes sk-move { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }

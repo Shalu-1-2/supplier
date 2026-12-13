@@ -5,6 +5,7 @@ import { NavLink } from 'react-router-dom';
 import { FaPlus, FaTrash } from 'react-icons/fa6';
 import Notification from '../Components/Notification';
 import supplierApi from '../services/api';
+import Skeleton from '../Components/Skeleton';
 import { confirmAction, showSuccess } from '../utils/notify';
 
 const Products = () => {
@@ -46,8 +47,8 @@ const Products = () => {
       </div>
 
       {loading ? (
-        <div className="no-product">
-          <p>Loading products from database...</p>
+        <div style={{ padding: '0 16px' }}>
+          <Skeleton count={3} />
         </div>
       ) : products.length === 0 ? (
         <div className="no-product">

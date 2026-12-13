@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { FaEye, FaEyeSlash, FaTint, FaSnowflake, FaExclamationCircle } from 'react-icons/fa';
 import supplierApi from '../services/api';
 import { showSuccess, showError } from '../utils/notify';
+import LocationButton from '../Components/LocationButton';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -31,6 +32,13 @@ const Register = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [coords, setCoords] = useState(null);
+
+  const handleLocation = (found) => {
+    setCoords({ lat: found.lat, lng: found.lng });
+    if (found.area) setLocation(found.area);
+    if (found.address) setAddress(found.address);
+  };
 
   const handleWaterType = (type) => {
     if (waterType.includes(type)) {
@@ -64,7 +72,8 @@ const Register = () => {
       address,
       email,
       password,
-      supplyRange
+      supplyRange,
+      ...coords
     };
 
     try {
@@ -176,6 +185,8 @@ const Register = () => {
               </label>
             </div>
           </div>
+
+          <LocationButton onFound={handleLocation} />
 
           <div className="form-group">
             <label className="form-label" htmlFor="location">Area / City *</label>

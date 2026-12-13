@@ -5,6 +5,7 @@ import { FaUser, FaPhoneAlt, FaMapMarkerAlt, FaSearch } from 'react-icons/fa';
 import { IoMdArrowRoundBack } from 'react-icons/io';
 import { NavLink } from 'react-router-dom';
 import supplierApi from '../services/api';
+import Skeleton from '../Components/Skeleton';
 
 const Users = () => {
   const [customers, setCustomers] = useState([]);
@@ -77,9 +78,7 @@ const Users = () => {
         </div>
 
         {loading ? (
-          <div className="no-product" style={{ marginTop: 0 }}>
-            <p>Loading customers from database...</p>
-          </div>
+          <Skeleton count={4} />
         ) : filtered.length === 0 ? (
           <div className="no-product" style={{ marginTop: 0 }}>
             <p>No customers found.</p>

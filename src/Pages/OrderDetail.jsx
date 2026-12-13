@@ -100,6 +100,18 @@ const OrderDetail = () => {
               <span className="info-label">Location:</span>
               <strong>{order.customerAddress}</strong>
             </div>
+            {order.customerCoords && (
+              <div className="info-row">
+                <span className="info-label">Map:</span>
+                <a
+                  href={`https://www.google.com/maps?q=${encodeURIComponent(order.customerCoords)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open delivery point
+                </a>
+              </div>
+            )}
             <div className="info-row">
               <span className="info-label">Payment:</span>
               <strong>

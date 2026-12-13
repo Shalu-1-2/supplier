@@ -20,7 +20,7 @@ const Welcome = () => {
       <div className="welcome-overlay"></div>
 
       <div className="welcome-content">
-        <div className="welcome-card">
+        <div className="welcome-screen">
           <div className="welcome-water-icon">
             <FaTint />
           </div>
@@ -45,6 +45,7 @@ const Welcome = () => {
             <span><FaTruck /> Fast Delivery Sync</span>
           </div>
 
+          <div className="welcome-footer">
           <NavLink to="/register" className="get-started-btn">
             <span>Get Started</span>
             <FaArrowRight className="back-icon" />
@@ -55,6 +56,7 @@ const Welcome = () => {
             <NavLink to="/login" className="welcome-login-link">
               Sign In
             </NavLink>
+          </div>
           </div>
         </div>
       </div>
