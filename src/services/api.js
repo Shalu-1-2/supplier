@@ -23,6 +23,7 @@ export const supplierApi = {
       }
       return data;
     } catch (err) {
+      if (!(err instanceof TypeError)) throw err; // wrong password: do not fall back
       console.warn('API login failed, checking localStorage:', err.message);
       const saved = JSON.parse(localStorage.getItem('supplier') || 'null');
       if (saved && saved.email === email && saved.password === password) {
@@ -45,9 +46,10 @@ export const supplierApi = {
       localStorage.setItem('supplier', JSON.stringify(data.data || supplierData));
       return data;
     } catch (err) {
-      console.warn('API register failed, storing locally:', err.message);
-      localStorage.setItem('supplier', JSON.stringify(supplierData));
-      return { success: true, data: supplierData };
+      if (err instanceof TypeError) {
+        throw new Error('Cannot reach the server. Please try again.');
+      }
+      throw err;
     }
   },
 
@@ -94,13 +96,13 @@ export const supplierApi = {
       return data.data;
     } catch (err) {
       return {
-        total: 25,
-        delivered: 15,
-        pending: 7,
-        cancelled: 3,
-        todayOrders: 8,
-        todayEarnings: 1250,
-        totalRevenue: 8950
+        total: 0,
+        delivered: 0,
+        pending: 0,
+        cancelled: 0,
+        todayOrders: 0,
+        todayEarnings: 0,
+        totalRevenue: 0
       };
     }
   },

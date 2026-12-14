@@ -12,6 +12,7 @@ import { FaRupeeSign, FaBoxOpen, FaCheckCircle, FaTint, FaCreditCard, FaMoneyBil
 import Notification from '../Components/Notification';
 import supplierApi from '../services/api';
 import { showSuccess, showError } from '../utils/notify';
+import Skeleton from '../Components/Skeleton';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -214,11 +215,11 @@ const Home = () => {
                 </div>
               );
             })
+          ) : loading ? (
+            <Skeleton count={2} />
           ) : (
             <div className="incoming-card" style={{ textAlign: 'center', color: '#6b8499', fontSize: '13px' }}>
-              {loading
-                ? 'Checking for incoming orders...'
-                : 'No pending order requests right now. New customer orders will appear here automatically!'}
+              {'No pending order requests right now. New customer orders will appear here automatically!'}
             </div>
           )}
         </div>
@@ -370,9 +371,11 @@ const Home = () => {
                 </div>
               </div>
             ))
+          ) : loading ? (
+            <Skeleton count={3} />
           ) : (
             <div className="recent-order-card" style={{ textAlign: 'center', color: '#718697' }}>
-              {loading ? 'Loading live orders from database...' : 'No orders yet.'}
+              No orders yet.
             </div>
           )}
         </div>
