@@ -108,18 +108,22 @@ export const supplierApi = {
   },
 
   // --- ORDERS ---
-  async getOrders(status = '') {
+  async getOrders(status = '', params = {}) {
     try {
-      const url = status && status !== 'All Orders' 
-        ? `${API_BASE}/orders?status=${encodeURIComponent(status)}`
-        : `${API_BASE}/orders`;
-      const res = await fetch(url);
+      const qs = new URLSearchParams();
+      if (status && status !== 'All Orders') qs.set('status', status);
+      if (params.q) qs.set('q', params.q);
+      if (params.page) qs.set('page', params.page);
+      if (params.limit) qs.set('limit', params.limit);
+      const query = qs.toString() ? `?${qs.toString()}` : '';
+      const res = await fetch(`${API_BASE}/orders${query}`);
       if (!res.ok) throw new Error('Orders fetch failed');
       const data = await res.json();
+      if (params.page || params.limit) return data;
       return data.data || [];
     } catch (err) {
       console.warn('Orders fetch error:', err.message);
-      return [];
+      return params.page || params.limit ? { data: [], total: 0, page: 1, totalPages: 1 } : [];
     }
   },
 
@@ -153,25 +157,28 @@ export const supplierApi = {
   // --- PRODUCTS ---
   async getProducts() {
     try {
-      const res = await fetch(`${API_BASE}/products`);
+      const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
+      const sid = saved?.id;
+      const url = sid ? `${API_BASE}/products?supplierId=${sid}` : `${API_BASE}/products`;
+      const res = await fetch(url);
       if (!res.ok) throw new Error('Products fetch failed');
       const data = await res.json();
-      if (Array.isArray(data.data) && data.data.length > 0) {
-        localStorage.setItem('jalmitraProducts', JSON.stringify(data.data));
-        return data.data;
-      }
-      return JSON.parse(localStorage.getItem('jalmitraProducts') || '[]');
+      const list = Array.isArray(data.data) ? data.data : [];
+      localStorage.setItem('jalmitraProducts', JSON.stringify(list));
+      return list;
     } catch (err) {
-      return JSON.parse(localStorage.getItem('jalmitraProducts') || '[]');
+      return [];
     }
   },
 
   async addProduct(product) {
+    const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
+    const payload = { ...product, supplierId: product.supplierId || saved?.id || 1 };
     try {
       const res = await fetch(`${API_BASE}/products`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(product)
+        body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error('Failed to add product');
       const data = await res.json();
@@ -180,7 +187,7 @@ export const supplierApi = {
       return data.data;
     } catch (err) {
       const existing = JSON.parse(localStorage.getItem('jalmitraProducts') || '[]');
-      const newP = { id: Date.now(), ...product };
+      const newP = { id: Date.now(), ...payload };
       localStorage.setItem('jalmitraProducts', JSON.stringify([newP, ...existing]));
       return newP;
     }
@@ -231,14 +238,20 @@ export const supplierApi = {
   },
 
   // --- CUSTOMERS ---
-  async getCustomers() {
+  async getCustomers(params = {}) {
     try {
-      const res = await fetch(`${API_BASE}/customers`);
+      const qs = new URLSearchParams();
+      if (params.q) qs.set('q', params.q);
+      if (params.page) qs.set('page', params.page);
+      if (params.limit) qs.set('limit', params.limit);
+      const query = qs.toString() ? `?${qs.toString()}` : '';
+      const res = await fetch(`${API_BASE}/customers${query}`);
       if (!res.ok) throw new Error('Failed to fetch customers');
       const data = await res.json();
+      if (params.page || params.limit) return data;
       return data.data || [];
     } catch (err) {
-      return [];
+      return params.page || params.limit ? { data: [], total: 0, page: 1, totalPages: 1 } : [];
     }
   },
 

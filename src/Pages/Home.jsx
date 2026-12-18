@@ -97,24 +97,12 @@ const Home = () => {
     <>
       <div className="home-header-top">
         <div>
-          <h3>Supplier Dashboard</h3>
+          <h3>{supplierName}</h3>
         </div>
         <Notification />
       </div>
 
       <div className="supplier-home">
-        {/* Soft Welcome Banner */}
-        <div className="welcome-home-outer">
-          <img src="/home.png" alt="Water Supply" />
-          <div className="welcome-home-content">
-            <p style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <FaCheckCircle /> Verified Partner
-            </p>
-            <h3>{supplierName}</h3>
-            <span>Live orders, customer notifications &amp; deliveries synced</span>
-          </div>
-        </div>
-
         {/* Live Incoming Order Requests Section */}
         <div className="incoming-orders-section">
           <div className="recent-order-header">
@@ -210,6 +198,15 @@ const Home = () => {
                       onClick={() => navigate('/order-detail', { state: { order: ord } })}
                     >
                       Details
+                    </button>
+                    <button
+                      type="button"
+                      className="incoming-btn"
+                      disabled={isBusy}
+                      onClick={() => handleQuickStatus(id, 'Cancelled')}
+                      style={{ background: '#fff1f2', color: '#be123c', border: '1px solid #fecdd3' }}
+                    >
+                      Cancel
                     </button>
                   </div>
                 </div>

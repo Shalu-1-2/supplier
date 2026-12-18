@@ -250,6 +250,24 @@ const OrderDetail = () => {
             >
               <FaCheckDouble /> Delivered
             </button>
+            <button
+              type="button"
+              style={{
+                gridColumn: '1 / -1',
+                padding: '11px 10px',
+                borderRadius: '12px',
+                color: '#be123c',
+                fontWeight: 600,
+                fontSize: '12.5px',
+                background: '#fff1f2',
+                border: '1px solid #fecdd3',
+                opacity: updating ? 0.7 : 1
+              }}
+              onClick={() => handleUpdateStatus('Cancelled')}
+              disabled={updating}
+            >
+              Cancel Order
+            </button>
           </div>
         </div>
       </div>

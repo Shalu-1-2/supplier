@@ -22,35 +22,7 @@ const CustomerReviews = () => {
         ? JSON.parse(savedSupplier)
         : {};
 
-    const [reviews, setReviews] = useState([
-        {
-            id: 1,
-            name: "Amit Singh",
-            rating: 5,
-            comment:
-                "Excellent service and pure water quality. Highly recommended!",
-            date: "2 days ago",
-            color: "blue"
-        },
-        {
-            id: 2,
-            name: "Priya Sharma",
-            rating: 4,
-            comment:
-                "Water quality is good and delivery was on time. Overall a satisfactory experience.",
-            date: "4 days ago",
-            color: "pink"
-        },
-        {
-            id: 3,
-            name: "Rahul Verma",
-            rating: 5,
-            comment:
-                "Very good service. Highly recommended! Keep it up!",
-            date: "1 week ago",
-            color: "green"
-        }
-    ]);
+    const [reviews, setReviews] = useState([]);
 
     useEffect(() => {
         supplierApi.getReviews().then(data => {
