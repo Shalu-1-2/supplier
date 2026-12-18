@@ -258,7 +258,10 @@ export const supplierApi = {
   // --- NOTIFICATIONS ---
   async getNotifications() {
     try {
-      const res = await fetch(`${API_BASE}/notifications`);
+      const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
+      const sid = saved?.id;
+      const url = sid ? `${API_BASE}/notifications?supplierId=${sid}` : `${API_BASE}/notifications`;
+      const res = await fetch(url);
       if (!res.ok) throw new Error('Failed to fetch notifications');
       const data = await res.json();
       return data.data || [];
