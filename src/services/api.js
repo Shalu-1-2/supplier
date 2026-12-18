@@ -90,7 +90,10 @@ export const supplierApi = {
   // --- STATS ---
   async getStats() {
     try {
-      const res = await fetch(`${API_BASE}/stats`);
+      const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
+      const sid = saved?.id;
+      const url = sid ? `${API_BASE}/stats?supplierId=${sid}` : `${API_BASE}/stats`;
+      const res = await fetch(url);
       if (!res.ok) throw new Error('Stats fetch failed');
       const data = await res.json();
       return data.data;
@@ -110,7 +113,10 @@ export const supplierApi = {
   // --- ORDERS ---
   async getOrders(status = '', params = {}) {
     try {
+      const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
+      const sid = saved?.id;
       const qs = new URLSearchParams();
+      if (sid) qs.set('supplierId', sid);
       if (status && status !== 'All Orders') qs.set('status', status);
       if (params.q) qs.set('q', params.q);
       if (params.page) qs.set('page', params.page);
@@ -240,7 +246,10 @@ export const supplierApi = {
   // --- CUSTOMERS ---
   async getCustomers(params = {}) {
     try {
+      const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
+      const sid = saved?.id;
       const qs = new URLSearchParams();
+      if (sid) qs.set('supplierId', sid);
       if (params.q) qs.set('q', params.q);
       if (params.page) qs.set('page', params.page);
       if (params.limit) qs.set('limit', params.limit);

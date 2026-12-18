@@ -17,6 +17,7 @@ const AddProduct = () => {
     const [capacity, setCapacity] = useState("");
     const [stock, setStock] = useState("");
     const [image, setImage] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
     // Water type select/deselect
     const handleWaterType = (type) => {
@@ -57,8 +58,8 @@ const AddProduct = () => {
 
     // Add Product
     const handleSubmit = async (e) => {
-
         e.preventDefault();
+        if (submitting) return;
 
         // Basic validation
         if (
@@ -90,12 +91,15 @@ const AddProduct = () => {
             image: image || "/normal-water.png"
         };
 
+        setSubmitting(true);
         try {
             await supplierApi.addProduct(newProduct);
             showSuccess("Product added successfully!");
-            navigate("/products");
+            navigate("/products", { replace: true });
         } catch (err) {
             showError("Failed to add product");
+        } finally {
+            setSubmitting(false);
         }
     };
 
