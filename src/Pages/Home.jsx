@@ -27,14 +27,19 @@ const Home = () => {
   const [allOrders, setAllOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
-  const [supplierName] = useState(() => {
+  const [supplierData, setSupplierData] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
-      return saved.businessName || saved.name || 'JalMitra Partner';
+      return JSON.parse(localStorage.getItem('supplier') || '{}');
     } catch {
-      return 'JalMitra Partner';
+      return {};
     }
   });
+  const supplierName = supplierData.businessName || supplierData.name || 'JalMitra Partner';
+  const [isAvailable, setIsAvailable] = useState(supplierData.isAvailable !== false);
+  const [unavailableMsg, setUnavailableMsg] = useState(
+    supplierData.unavailableMessage || 'Temporarily unavailable — will resume supply soon.'
+  );
+  const [togglingAvail, setTogglingAvail] = useState(false);
 
   const loadDashboard = useCallback(async () => {
     try {
@@ -87,6 +92,24 @@ const Home = () => {
     }
   };
 
+  const handleToggleAvailability = async () => {
+    const nextAvail = !isAvailable;
+    setTogglingAvail(true);
+    try {
+      const updated = await supplierApi.updateProfile(supplierData.id || 1, {
+        isAvailable: nextAvail,
+        unavailableMessage: unavailableMsg
+      });
+      setIsAvailable(nextAvail);
+      setSupplierData((prev) => ({ ...prev, ...updated, isAvailable: nextAvail, unavailableMessage: unavailableMsg }));
+      showSuccess(nextAvail ? 'You are now Available for orders!' : 'Supply marked as Temporarily Unavailable');
+    } catch {
+      showError('Failed to update availability');
+    } finally {
+      setTogglingAvail(false);
+    }
+  };
+
   // Active incoming orders that need supplier action (Placed, Accepted, Preparing, Out for Delivery)
   const incomingOrders = allOrders.filter(
     (o) => o.status !== 'Delivered' && o.status !== 'Cancelled'
@@ -103,6 +126,64 @@ const Home = () => {
       </div>
 
       <div className="supplier-home">
+        {/* Supply Availability Control Card */}
+        <div style={{
+          background: isAvailable ? '#ECFDF5' : '#FEF2F2',
+          border: `1px solid ${isAvailable ? '#A7F3D0' : '#FECACA'}`,
+          borderRadius: '16px',
+          padding: '14px 16px',
+          marginBottom: '18px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px'
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <div>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: isAvailable ? '#047857' : '#B91C1C' }}>
+                {isAvailable ? 'Supply Status: Available (Accepting Orders)' : 'Supply Status: Temporarily Unavailable'}
+              </div>
+              <div style={{ fontSize: '11.5px', color: isAvailable ? '#065F46' : '#991B1B' }}>
+                {isAvailable
+                  ? 'Customers can see your shop and place orders.'
+                  : 'Customers see you as unavailable and cannot place orders.'}
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={togglingAvail}
+              onClick={handleToggleAvailability}
+              style={{
+                padding: '8px 14px',
+                borderRadius: '10px',
+                fontSize: '12px',
+                fontWeight: 600,
+                background: isAvailable ? '#DC2626' : '#059669',
+                color: '#FFFFFF'
+              }}
+            >
+              {togglingAvail ? 'Updating...' : isAvailable ? 'Pause Supply' : 'Resume Supply'}
+            </button>
+          </div>
+          {!isAvailable && (
+            <input
+              type="text"
+              value={unavailableMsg}
+              onChange={(e) => setUnavailableMsg(e.target.value)}
+              onBlur={() => supplierApi.updateProfile(supplierData.id || 1, { isAvailable: false, unavailableMessage: unavailableMsg })}
+              placeholder="Reason / Resume date (e.g. Unavailable for 4 days)"
+              style={{
+                width: '100%',
+                padding: '8px 12px',
+                borderRadius: '8px',
+                border: '1px solid #FECACA',
+                fontSize: '12px',
+                background: '#FFFFFF',
+                color: '#7F1D1D'
+              }}
+            />
+          )}
+        </div>
+
         {/* Live Incoming Order Requests Section */}
         <div className="incoming-orders-section">
           <div className="recent-order-header">
