@@ -6,6 +6,15 @@ const API_ROOT =
     : 'https://jalmitra-backend-h0ky.onrender.com/api');
 const API_BASE = `${API_ROOT}/supplier`;
 
+const authFetch = async (url, options = {}) => {
+  const token = localStorage.getItem('supplierToken');
+  const headers = {
+    ...(options.headers || {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  };
+  return fetch(url, { ...options, headers });
+};
+
 export const supplierApi = {
   // --- AUTH ---
   async login(email, password) {
@@ -17,6 +26,9 @@ export const supplierApi = {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Login failed');
+      if (data.token) {
+        localStorage.setItem('supplierToken', data.token);
+      }
       if (data.data) {
         localStorage.setItem('supplier', JSON.stringify(data.data));
         localStorage.setItem('isLoggedIn', 'true');
@@ -180,23 +192,16 @@ export const supplierApi = {
   async addProduct(product) {
     const saved = JSON.parse(localStorage.getItem('supplier') || '{}');
     const payload = { ...product, supplierId: product.supplierId || saved?.id || 1 };
-    try {
-      const res = await fetch(`${API_BASE}/products`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error('Failed to add product');
-      const data = await res.json();
-      const existing = JSON.parse(localStorage.getItem('jalmitraProducts') || '[]');
-      localStorage.setItem('jalmitraProducts', JSON.stringify([data.data, ...existing]));
-      return data.data;
-    } catch (err) {
-      const existing = JSON.parse(localStorage.getItem('jalmitraProducts') || '[]');
-      const newP = { id: Date.now(), ...payload };
-      localStorage.setItem('jalmitraProducts', JSON.stringify([newP, ...existing]));
-      return newP;
-    }
+    const res = await authFetch(`${API_BASE}/products`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || 'Failed to add product');
+    const existing = JSON.parse(localStorage.getItem('jalmitraProducts') || '[]');
+    localStorage.setItem('jalmitraProducts', JSON.stringify([data.data, ...existing]));
+    return data.data;
   },
 
   async updateProduct(id, product) {
